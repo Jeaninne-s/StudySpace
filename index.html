@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudySpace | Espacios de Estudio y Coworking en Lima</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGACIÓN PRINCIPAL -->
+  <header class="navbar">
+    <div class="nav-brand" tabindex="0">
+      <span class="logo-dot"></span>
+      <h1>StudySpace</h1>
+    </div>
+    
+    <nav class="nav-links" aria-label="Navegación principal">
+      <button class="nav-btn active" data-target="view-home">Inicio</button>
+      <button class="nav-btn" data-target="view-spaces">Espacios y Sedes</button>
+      <button class="nav-btn" data-target="view-booking">Reservar</button>
+      <button class="nav-btn hidden" id="nav-my-bookings" data-target="view-client-dash">Mis Reservas</button>
+      <button class="nav-btn hidden" id="nav-admin-dash" data-target="view-admin-dash">Panel Admin</button>
+    </nav>
+
+    <div class="nav-user-area">
+      <span id="user-badge" class="user-badge">Invitado</span>
+      <button id="btn-open-login" class="btn btn-pastel-pink">Iniciar Sesión</button>
+      <button id="btn-logout" class="btn btn-outline hidden">Salir</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==========================================
+         1. VISTA DE BIENVENIDA (HERO + BENEFICIOS)
+         ========================================== -->
+    <section id="view-home" class="view-section active">
+      <div class="hero-card">
+        <div class="hero-content">
+          <span class="tag-pill tag-yellow">Lima • San Miguel • Miraflores • Surco</span>
+          <h2>Tu espacio ideal para estudiar o trabajar sin interrupciones</h2>
+          <p>Olvídate de esperar respuesta por WhatsApp. Consulta disponibilidad en tiempo real, revisa la cantidad exacta de tomacorrientes, velocidad de Wi-Fi y asegura tu sala en segundos.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="navigateTo('view-spaces')">Explorar Espacios</button>
+            <button class="btn btn-secondary" onclick="navigateTo('view-booking')">Reservar Ahora</button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="info-card-float card-blue">
+            <strong>⚡ +8 Tomacorrientes</strong>
+            <span>Por sala grupal equipados</span>
+          </div>
+          <div class="info-card-float card-pink">
+            <strong>📶 Fibra Óptica 600 Mbps</strong>
+            <span>Ideal para videollamadas</span>
+          </div>
+          <div class="info-card-float card-yellow">
+            <strong>💳 Precio Transparente</strong>
+            <span>Calcula el total antes de ir</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="perfiles-grid">
+        <article class="perfil-card bg-blue-soft">
+          <h3>🎓 Estudiantes Universitarios</h3>
+          <p>Salas grupales con pizarras acrílicas, enchufes múltiples para laptops y tarifas accesibles en semanas de parciales y finales.</p>
+        </article>
+        <article class="perfil-card bg-pink-soft">
+          <h3>💼 Trabajadores Independientes</h3>
+          <p>Cabinas individuales insonorizadas, iluminación ergonómica y conexión estable para reuniones virtuales sin ruido.</p>
+        </article>
+        <article class="perfil-card bg-yellow-soft">
+          <h3>📊 Gestión Transparente</h3>
+          <p>Confirmación instantánea con código QR/ID único para ingresar directo a tu sede en Lima sin demoras.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         2. VISTA DE ESPACIOS, DETALLES, HORARIOS Y MAPA
+         ========================================== -->
+    <section id="view-spaces" class="view-section">
+      <div class="section-header">
+        <h2>Nuestros Espacios y Sedes en Lima</h2>
+        <p>Filtra según tu necesidad y verifica equipamiento, horarios y disponibilidad.</p>
+        
+        <div class="filters-bar" role="group" aria-label="Filtros de espacios">
+          <select id="filter-district" aria-label="Filtrar por distrito">
+            <option value="all">Todos los distritos</option>
+            <option value="San Miguel">San Miguel (Av. La Marina)</option>
+            <option value="Miraflores">Miraflores (Av. Larco)</option>
+            <option value="Surco">Santiago de Surco (Av. Primavera)</option>
+          </select>
+
+          <select id="filter-type" aria-label="Filtrar por tipo de sala">
+            <option value="all">Todos los tipos</option>
+            <option value="Individual">Cabina Individual</option>
+            <option value="Grupal">Sala Grupal</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Catálogo dinámico de espacios -->
+      <div id="spaces-grid" class="spaces-grid"></div>
+
+      <!-- Mapa interactivo de locales y horarios generales -->
+      <div class="locations-box">
+        <h3>📍 Ubicación de Sedes y Horarios de Atención</h3>
+        <div class="locations-layout">
+          <div class="map-placeholder" id="map-display" aria-live="polite">
+            <div class="map-pin-info">
+              <span class="badge-blue">Mapa Interactivo Lima</span>
+              <h4 id="map-title">Sede San Miguel - Av. La Marina 2450</h4>
+              <p id="map-hours">🕒 Lunes a Domingo: 07:00 AM - 11:00 PM</p>
+              <p id="map-desc">A 5 minutos de Plaza San Miguel. Zona segura con estacionamiento de bicicletas.</p>
+            </div>
+          </div>
+          <div class="sedes-list">
+            <button class="sede-item active" onclick="selectSede('San Miguel')">
+              <strong>Sede San Miguel</strong>
+              <span>Av. La Marina 2450 • 07:00 - 23:00</span>
+            </button>
+            <button class="sede-item" onclick="selectSede('Miraflores')">
+              <strong>Sede Miraflores</strong>
+              <span>Av. José Larco 890 • 08:00 - 22:00</span>
+            </button>
+            <button class="sede-item" onclick="selectSede('Surco')">
+              <strong>Sede Surco</strong>
+              <span>Av. Primavera 1520 • 07:00 - 23:00</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         3. VISTA DE RESERVA + PERSONALIZACIÓN + PAGO
+         ========================================== -->
+    <section id="view-booking" class="view-section">
+      <div class="booking-layout">
+        <!-- Formulario principal -->
+        <form id="booking-form" class="card-form" novalidate>
+          <h2>Reserva tu Espacio</h2>
+          <p class="subtitle">Personaliza tu estadía para preparar la sala según tus requerimientos.</p>
+
+          <div class="form-group">
+            <label for="book-space">1. Selecciona el Espacio *</label>
+            <select id="book-space" required></select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="book-date">2. Fecha *</label>
+              <input type="date" id="book-date" required>
+            </div>
+            <div class="form-group">
+              <label for="book-time">3. Hora de Inicio *</label>
+              <select id="book-time" required>
+                <option value="">Selecciona horario...</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="book-hours">4. Duración (horas) *</label>
+              <input type="number" id="book-hours" min="1" max="8" value="2" required>
+            </div>
+            <div class="form-group">
+              <label for="book-people">5. ¿Cuántas personas son? *</label>
+              <input type="number" id="book-people" min="1" max="10" value="1" required>
+              <small id="capacity-hint" class="hint-text">Capacidad máx: --</small>
+            </div>
+          </div>
+
+          <!-- Requerimientos para mayor atención al cliente -->
+          <div class="form-group">
+            <label for="book-activity">6. ¿Qué actividad realizarán? *</label>
+            <select id="book-activity" required>
+              <option value="Estudio grupal / Exposición">Estudio grupal / Preparación de exposición</option>
+              <option value="Reunión virtual / Videollamada">Reunión virtual / Videollamada laboral</option>
+              <option value="Programación / Diseño">Programación / Trabajo en laptops</option>
+              <option value="Lectura / Concentración individual">Lectura / Concentración individual</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="book-notes">7. Requerimientos adicionales (opcional)</label>
+            <input type="text" id="book-notes" placeholder="Ej: Necesitamos extensión extra, plumones de pizarra, silla ergonómica...">
+          </div>
+
+          <!-- Datos del cliente si no ha iniciado sesión -->
+          <div id="guest-fields">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="book-name">Tu Nombre Completo *</label>
+                <input type="text" id="book-name" placeholder="Ej: Camila Torres" required>
+              </div>
+              <div class="form-group">
+                <label for="book-role">Perfil *</label>
+                <select id="book-role">
+                  <option value="Estudiante">Estudiante Universitario</option>
+                  <option value="Independiente">Trabajador Independiente</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <hr class="divider">
+
+          <!-- PASARELA DE PAGOS SIMULADA -->
+          <h3>💳 Pasarela de Pago Seguro</h3>
+          <div class="payment-methods">
+            <label class="pay-option">
+              <input type="radio" name="payMethod" value="Tarjeta Crédito/Débito" checked>
+              <span>Tarjeta</span>
+            </label>
+            <label class="pay-option">
+              <input type="radio" name="payMethod" value="Yape / Plin">
+              <span>Yape / Plin</span>
+            </label>
+          </div>
+
+          <div id="card-inputs" class="form-row">
+            <div class="form-group">
+              <label for="pay-card">Número de Tarjeta / Celular Yape *</label>
+              <input type="text" id="pay-card" placeholder="4557 •••• •••• 1234 o 999 888 777" maxlength="19" required>
+            </div>
+            <div class="form-group">
+              <label for="pay-code">CVV / Código Aprobación *</label>
+              <input type="text" id="pay-code" placeholder="123" maxlength="4" required>
+            </div>
+          </div>
+
+          <p id="booking-error" class="error-msg" role="alert"></p>
+
+          <button type="submit" class="btn btn-primary btn-full">Confirmar y Pagar Reserva</button>
+        </form>
+
+        <!-- Resumen de costo en tiempo real -->
+        <aside class="summary-card">
+          <h3>Resumen de Costo</h3>
+          <div id="summary-details" class="summary-list">
+            <p><span>Espacio:</span> <strong id="sum-space">-</strong></p>
+            <p><span>Sede:</span> <strong id="sum-sede">-</strong></p>
+            <p><span>Tarifa por hora:</span> <strong id="sum-rate">S/ 0.00</strong></p>
+            <p><span>Duración:</span> <strong id="sum-hours">2 hrs</strong></p>
+            <p><span>Equipamiento incluido:</span> <strong id="sum-outlets">-</strong></p>
+          </div>
+          <div class="total-box">
+            <span>Total a Pagar:</span>
+            <strong id="sum-total">S/ 0.00</strong>
+          </div>
+          <p class="small-note">✓ Incluye Wi-Fi de alta velocidad, uso de tomacorrientes y cancelación gratuita hasta 2h antes.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         4. PANEL CLIENTE (ESTUDIANTE / INDEPENDIENTE)
+         ========================================== -->
+    <section id="view-client-dash" class="view-section">
+      <div class="section-header">
+        <h2>Mis Reservas Confirmadas</h2>
+        <p>Presenta tu código de validación al llegar a la recepción del local.</p>
+      </div>
+      <div id="client-bookings-list" class="bookings-cards-grid"></div>
+    </section>
+
+    <!-- ==========================================
+         5. PANEL ADMINISTRADOR (JEFE / GERENCIA)
+         ========================================== -->
+    <section id="view-admin-dash" class="view-section">
+      <div class="section-header">
+        <h2>Panel de Administración StudySpace</h2>
+        <p>Monitoreo en tiempo real de ocupación, ingresos y requerimientos de clientes.</p>
+      </div>
+
+      <!-- KPIs Financieros y Operativos -->
+      <div class="kpi-grid">
+        <div class="kpi-card bg-yellow-soft">
+          <span>Ingresos Totales</span>
+          <strong id="admin-revenue">S/ 0.00</strong>
+        </div>
+        <div class="kpi-card bg-blue-soft">
+          <span>Espacios Disponibles Ahora</span>
+          <strong id="admin-available">0 / 0</strong>
+        </div>
+        <div class="kpi-card bg-pink-soft">
+          <span>Reservas Activas</span>
+          <strong id="admin-total-bookings">0</strong>
+        </div>
+      </div>
+
+      <!-- Tabla de reservas registradas -->
+      <div class="table-container">
+        <h3>Detalle de Reservas y Atención al Cliente</h3>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Cliente y Perfil</th>
+              <th>Espacio / Sede</th>
+              <th>Fecha y Hora</th>
+              <th>Asistentes y Actividad</th>
+              <th>Requerimientos</th>
+              <th>Monto</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="admin-bookings-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================
+       MODAL DE INICIO DE SESIÓN / REGISTRO (3 ROLES)
+       ========================================== -->
+  <div id="login-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-login-title">
+    <div class="modal-content">
+      <button class="modal-close" id="btn-close-login" aria-label="Cerrar ventana">&times;</button>
+      <h2 id="modal-login-title">Acceso a StudySpace</h2>
+      <p>Ingresa con tu cuenta o prueba un acceso rápido según tu perfil:</p>
+
+      <!-- Accesos rápidos de demostración -->
+      <div class="quick-roles">
+        <button type="button" class="btn btn-pastel-blue" onclick="quickLogin('Estudiante')">🎓 Soy Estudiante</button>
+        <button type="button" class="btn btn-pastel-pink" onclick="quickLogin('Independiente')">💼 Soy Independiente</button>
+        <button type="button" class="btn btn-pastel-yellow" onclick="quickLogin('Administrador')">👑 Soy Administrador</button>
+      </div>
+
+      <hr class="divider">
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-name">Nombre de Usuario *</label>
+          <input type="text" id="login-name" placeholder="Ingresa tu nombre" required>
+        </div>
+        <div class="form-group">
+          <label for="login-email">Correo Electrónico *</label>
+          <input type="email" id="login-email" placeholder="correo@ejemplo.com" required>
+        </div>
+        <div class="form-group">
+          <label for="login-role">Tipo de Usuario *</label>
+          <select id="login-role" required>
+            <option value="Estudiante">Estudiante Universitario</option>
+            <option value="Independiente">Trabajador Independiente</option>
+            <option value="Administrador">Administrador / Jefe de Sede</option>
+          </select>
+        </div>
+        <p id="login-error" class="error-msg"></p>
+        <button type="submit" class="btn btn-primary btn-full">Ingresar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       MODAL DE CONFIRMACIÓN DE RESERVA VALIDADA
+       ========================================== -->
+  <div id="confirm-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-content confirm-box">
+      <div class="check-circle">✓</div>
+      <h2>¡Reserva Validada y Confirmada!</h2>
+      <p>Tu pago ha sido procesado y el espacio quedó reservado en nuestro sistema.</p>
+      <div id="ticket-details" class="ticket-card"></div>
+      <button class="btn btn-primary btn-full" onclick="closeConfirmModal()">Ver en Mis Reservas</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
